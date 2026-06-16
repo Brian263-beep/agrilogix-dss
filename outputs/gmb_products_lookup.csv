@@ -1,0 +1,13 @@
+product_id,product_name,product_category,crop_or_use,unit_of_measure,unit_weight_kg,2018_reference_price_usd,peak_demand_months
+FERT-AN50,Ammonium Nitrate 34.5% N,Fertilizer,Multi-crop,50 kg bag,50.0,39.5,"1,2,12"
+FERT-CD50,Compound D Basal Fertilizer,Fertilizer,Multi-crop,50 kg bag,50.0,38.0,"9,10,11,12"
+FERT-UR50,Urea 46% N,Fertilizer,Multi-crop,50 kg bag,50.0,42.0,"1,2,4,5,12"
+SEED-MZ10,Maize Seed - Medium Season,Seed,Maize,10 kg pack,10.0,34.0,"9,10,11,12"
+SEED-DM10,Maize Seed - Drought Tolerant,Seed,Maize,10 kg pack,10.0,31.0,"9,10,11,12"
+SEED-WH25,Certified Wheat Seed,Seed,Wheat,25 kg bag,25.0,30.0,"3,4,5,6"
+SEED-SY25,Certified Soyabean Seed,Seed,Soyabean,25 kg bag,25.0,39.0,"9,10,11,12"
+SEED-SG10,Certified Sorghum Seed,Seed,Sorghum,10 kg pack,10.0,23.0,"9,10,11,12"
+SEED-GN25,Certified Groundnut Seed,Seed,Groundnut,25 kg bag,25.0,46.0,"9,10,11,12"
+CHEM-GL20,Glyphosate Herbicide,Crop Chemical,Land preparation,20 litre container,23.0,79.0,"8,9,10,11"
+CHEM-IN01,Crop Insecticide,Crop Chemical,Pest control,1 litre bottle,1.1,14.5,"1,2,11,12"
+PACK-GB100,Polypropylene Grain Bags,Packaging,Grain handling,Pack of 100 bags,8.0,54.0,"4,5,6,7,8"

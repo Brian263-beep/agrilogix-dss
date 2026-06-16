@@ -1,0 +1,36 @@
+{
+  "dataset_name": "GMB DSS Synthetic Dataset",
+  "synthetic_data_notice": "For academic model development; not official GMB operational data.",
+  "random_seed": 20260610,
+  "records": 76032,
+  "columns": 55,
+  "date_range": [
+    "2018-01-01",
+    "2025-12-01"
+  ],
+  "depots": 66,
+  "products": 12,
+  "unique_depot_month_storage_records": 6336,
+  "split_counts": {
+    "train": 57024,
+    "validation": 9504,
+    "test": 9504
+  },
+  "province_counts": {
+    "Harare": 2304,
+    "Bulawayo": 2304,
+    "Mashonaland Central": 10368,
+    "Mashonaland East": 9216,
+    "Mashonaland West": 10368,
+    "Manicaland": 9216,
+    "Midlands": 8064,
+    "Masvingo": 9216,
+    "Matabeleland North": 6912,
+    "Matabeleland South": 8064
+  },
+  "hotspot_record_count": 4932,
+  "hotspot_percentage": 6.49,
+  "average_distribution_efficiency_pct": 95.08,
+  "average_warehouse_utilization_pct": 46.81,
+  "total_demanded_units": 44879460
+}

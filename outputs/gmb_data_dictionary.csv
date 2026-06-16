@@ -1,0 +1,56 @@
+field_name,category,data_type,description
+record_id,Identifier,str,Unique synthetic observation identifier
+record_date,Time,str,First day of the monthly observation
+year,Feature,int,Year
+month,Feature,int,Month
+quarter,Feature,str,Quarter
+dataset_split,Modelling,str,"Time-based split: train through 2023, validation 2024, test 2025"
+cropping_season,Feature,str,Cropping season
+depot_id,Depot,str,Synthetic stable depot identifier
+depot_name,Feature,str,Depot name
+district,Feature,str,District
+province,Feature,str,Province
+operational_region,Depot,str,Broad analytical region grouping
+natural_region,Climate,str,Zimbabwe agro-ecological natural region
+latitude,Feature,float,Latitude
+longitude,Feature,float,Longitude
+depot_type,Feature,str,Depot type
+regional_hub,Feature,str,Regional hub
+distance_from_hub_km,Feature,int,Distance from hub km
+warehouse_capacity_tonnes,Storage,int,Nominal depot storage capacity in metric tonnes
+product_id,Feature,str,Product id
+product_name,Feature,str,Product name
+product_category,Feature,str,Product category
+crop_or_use,Feature,str,Crop or use
+unit_of_measure,Feature,str,Unit of measure
+unit_weight_kg,Feature,float,Unit weight kg
+unit_cost_usd,Price,float,Estimated procurement cost per product unit in simulated nominal USD
+unit_selling_price_usd,Price,float,Synthetic selling price per product unit in USD
+opening_stock_units,Feature,int,Opening stock units
+quantity_received_units,Feature,int,Quantity received units
+quantity_demanded_units,Forecast target,int,Monthly requested quantity; primary demand forecasting target
+quantity_issued_units,Inventory,int,Units issued after stock constraints
+closing_stock_units,Feature,int,Closing stock units
+backorder_units,Inventory,int,Unfulfilled units carried into the next month
+reorder_level_units,Feature,int,Reorder level units
+stockout_days,Inventory,int,Estimated days with insufficient stock during the month
+planned_delivery_days,Feature,int,Planned delivery days
+actual_delivery_days,Feature,int,Actual delivery days
+delivery_delay_days,Distribution,int,Positive difference between actual and planned lead time
+on_time_delivery,Feature,int,On time delivery
+transport_mode,Feature,str,Transport mode
+truck_capacity_tonnes,Feature,float,Truck capacity tonnes
+trips_planned,Feature,int,Trips planned
+trips_completed,Feature,int,Trips completed
+fuel_price_usd_litre,Feature,float,Fuel price usd litre
+transport_cost_usd,Distribution,float,Synthetic monthly inbound transport cost for this product
+rainfall_mm,Climate,float,Synthetic monthly rainfall aligned to natural region
+average_temperature_c,Climate,float,Synthetic monthly average temperature
+demand_growth_index,Feature,float,Demand growth index
+distribution_efficiency_pct,Efficiency target,float,"Composite 0-100 score using fill rate, timeliness, trips, and cost"
+input_inventory_tonnes,Feature,float,Input inventory tonnes
+bulk_grain_inventory_tonnes,Feature,float,Bulk grain inventory tonnes
+total_depot_inventory_tonnes,Feature,float,Total depot inventory tonnes
+warehouse_utilization_pct,Storage,float,Total input and bulk-grain inventory divided by depot capacity
+storage_status,Storage,str,"Normal below 70%, Watch from 70% to below 85%, Hotspot at least 85%"
+storage_hotspot_label,Hotspot target,int,Binary target: 1 when warehouse utilization is at least 85%

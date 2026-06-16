@@ -1,0 +1,67 @@
+depot_id,depot_name,district,province,operational_region,natural_region,latitude,longitude,depot_type,regional_hub,distance_from_hub_km,warehouse_capacity_tonnes
+DPT-001,Aspindale,Harare,Harare,Central,IIb,-17.865,30.965,National Hub,Aspindale,0,82000
+DPT-002,Mbare,Harare,Harare,Central,IIb,-17.865,31.039,Urban Depot,Aspindale,12,15000
+DPT-003,Bulawayo,Bulawayo,Bulawayo,South-West,IV,-20.156,28.588,Regional Hub,Bulawayo,0,39000
+DPT-004,Belmont,Bulawayo,Bulawayo,South-West,IV,-20.176,28.565,Urban Depot,Bulawayo,7,11000
+DPT-005,Bindura,Bindura,Mashonaland Central,Northern,IIa,-17.302,31.33,Regional Hub,Bindura,0,47500
+DPT-006,Concession,Mazowe,Mashonaland Central,Northern,IIa,-17.383,30.95,Standard Depot,Bindura,47,15000
+DPT-007,Mazowe,Mazowe,Mashonaland Central,Northern,IIa,-17.519,30.973,Standard Depot,Bindura,63,12500
+DPT-008,Glendale,Mazowe,Mashonaland Central,Northern,IIa,-17.355,31.067,Standard Depot,Bindura,27,11500
+DPT-009,Shamva,Shamva,Mashonaland Central,Northern,IIa,-17.311,31.575,Standard Depot,Bindura,58,8500
+DPT-010,Mount Darwin,Mount Darwin,Mashonaland Central,Northern,IIb,-16.772,31.583,Standard Depot,Bindura,122,14500
+DPT-011,Guruve,Guruve,Mashonaland Central,Northern,IIb,-16.666,30.7,Standard Depot,Bindura,152,7000
+DPT-012,Mvurwi,Mazowe,Mashonaland Central,Northern,IIa,-17.033,30.85,Standard Depot,Bindura,86,10500
+DPT-013,Centenary,Muzarabani,Mashonaland Central,Northern,IIb,-16.722,31.117,Satellite Depot,Bindura,107,3500
+DPT-014,Marondera,Marondera,Mashonaland East,Eastern,IIa,-18.186,31.551,Regional Hub,Marondera,0,46000
+DPT-015,Murehwa,Murehwa,Mashonaland East,Eastern,IIb,-17.646,31.778,Standard Depot,Marondera,82,12500
+DPT-016,Mutoko,Mutoko,Mashonaland East,Eastern,IIb,-17.397,32.226,Standard Depot,Marondera,142,12500
+DPT-017,Wedza,Hwedza,Mashonaland East,Eastern,IIb,-18.617,31.567,Standard Depot,Marondera,55,8500
+DPT-018,Chivhu,Chikomba,Mashonaland East,Eastern,III,-19.022,30.892,Standard Depot,Marondera,112,13000
+DPT-019,Goromonzi,Goromonzi,Mashonaland East,Eastern,IIa,-17.85,31.367,Standard Depot,Marondera,61,11000
+DPT-020,Mahusekwa,Seke,Mashonaland East,Eastern,IIb,-18.217,31.233,Satellite Depot,Marondera,55,2500
+DPT-021,Kotwa,Mudziwa,Mashonaland East,Eastern,III,-17.067,32.667,Satellite Depot,Marondera,216,4500
+DPT-022,Chinhoyi,Makonde,Mashonaland West,Western,IIa,-17.366,30.2,Regional Hub,Chinhoyi,0,40500
+DPT-023,Lions Den,Makonde,Mashonaland West,Western,IIa,-17.267,30.017,Major Silo,Chinhoyi,25,58000
+DPT-024,Banket,Zvimba,Mashonaland West,Western,IIa,-17.383,30.4,Standard Depot,Chinhoyi,30,14000
+DPT-025,Mhangura,Makonde,Mashonaland West,Western,IIa,-16.9,30.15,Standard Depot,Chinhoyi,65,13500
+DPT-026,Karoi,Hurungwe,Mashonaland West,Western,IIb,-16.809,29.692,Standard Depot,Chinhoyi,96,16500
+DPT-027,Magunje,Hurungwe,Mashonaland West,Western,IIb,-16.983,29.617,Satellite Depot,Chinhoyi,111,5000
+DPT-028,Chegutu,Chegutu,Mashonaland West,Western,III,-18.13,30.14,Standard Depot,Chinhoyi,116,17000
+DPT-029,Murombedzi,Zvimba,Mashonaland West,Western,IIb,-17.7,30.2,Standard Depot,Chinhoyi,65,13500
+DPT-030,Kadoma,Kadoma,Mashonaland West,Western,III,-18.334,29.916,Standard Depot,Chinhoyi,150,8500
+DPT-031,Mutare,Mutare,Manicaland,Eastern,I,-18.97,32.67,Regional Hub,Mutare,0,32000
+DPT-032,Rusape,Makoni,Manicaland,Eastern,IIa,-18.527,32.128,Standard Depot,Mutare,94,13500
+DPT-033,Nyazura,Makoni,Manicaland,Eastern,IIb,-18.705,32.167,Standard Depot,Mutare,85,13000
+DPT-034,Headlands,Makoni,Manicaland,Eastern,IIa,-18.277,32.052,Standard Depot,Mutare,125,11000
+DPT-035,Chipinge,Chipinge,Manicaland,Eastern,I,-20.19,32.623,Standard Depot,Mutare,188,8500
+DPT-036,Chimanimani,Chimanimani,Manicaland,Eastern,I,-19.8,32.867,Satellite Depot,Mutare,145,3500
+DPT-037,Nyanga,Nyanga,Manicaland,Eastern,I,-18.216,32.747,Standard Depot,Mutare,118,18000
+DPT-038,Murambinda,Buhera,Manicaland,Eastern,III,-19.283,31.65,Standard Depot,Mutare,178,8000
+DPT-039,Gweru,Gweru,Midlands,Central,III,-19.45,29.817,Regional Hub,Gweru,0,32500
+DPT-040,Kwekwe,Kwekwe,Midlands,Central,III,-18.929,29.815,Standard Depot,Gweru,66,11000
+DPT-041,Mvuma,Chirumhanzu,Midlands,Central,III,-19.28,30.528,Standard Depot,Gweru,88,8500
+DPT-042,Shurugwi,Shurugwi,Midlands,Central,III,-19.67,30.005,Standard Depot,Gweru,35,14500
+DPT-043,Zvishavane,Zvishavane,Midlands,Central,IV,-20.326,30.066,Standard Depot,Gweru,121,13000
+DPT-044,Gokwe,Gokwe South,Midlands,Central,III,-18.205,28.934,Standard Depot,Gweru,158,7500
+DPT-045,Mberengwa,Mberengwa,Midlands,Central,IV,-20.483,29.917,Satellite Depot,Gweru,171,6000
+DPT-046,Masvingo,Masvingo,Masvingo,Southern,III,-20.074,30.832,Regional Hub,Masvingo,0,31500
+DPT-047,Chiredzi,Chiredzi,Masvingo,Southern,V,-21.05,31.667,Standard Depot,Masvingo,205,17000
+DPT-048,Triangle,Chiredzi,Masvingo,Southern,V,-21.033,31.45,Standard Depot,Masvingo,181,17000
+DPT-049,Gutu,Gutu,Masvingo,Southern,III,-19.983,31.167,Standard Depot,Masvingo,49,16000
+DPT-050,Chivi,Chivi,Masvingo,Southern,IV,-20.5,30.5,Standard Depot,Masvingo,66,9000
+DPT-051,Mwenezi,Mwenezi,Masvingo,Southern,V,-21.383,30.7,Satellite Depot,Masvingo,155,4500
+DPT-052,Bikita,Bikita,Masvingo,Southern,III,-20.083,31.617,Standard Depot,Masvingo,86,10500
+DPT-053,Zaka,Zaka,Masvingo,Southern,IV,-20.34,31.46,Satellite Depot,Masvingo,105,7000
+DPT-054,Hwange,Hwange,Matabeleland North,South-West,V,-18.364,26.499,Standard Depot,Bulawayo,335,9000
+DPT-055,Victoria Falls,Hwange,Matabeleland North,South-West,V,-17.925,25.856,Satellite Depot,Bulawayo,440,6500
+DPT-056,Binga,Binga,Matabeleland North,South-West,V,-17.62,27.341,Satellite Depot,Bulawayo,430,5500
+DPT-057,Lupane,Lupane,Matabeleland North,South-West,IV,-18.931,27.806,Standard Depot,Bulawayo,172,13500
+DPT-058,Tsholotsho,Tsholotsho,Matabeleland North,South-West,IV,-19.767,27.75,Standard Depot,Bulawayo,115,14000
+DPT-059,Nkayi,Nkayi,Matabeleland North,South-West,IV,-18.999,28.904,Standard Depot,Bulawayo,168,7000
+DPT-060,Gwanda,Gwanda,Matabeleland South,Southern,V,-20.936,29.007,Regional Hub,Gwanda,0,46000
+DPT-061,Beitbridge,Beitbridge,Matabeleland South,Southern,V,-22.217,30.0,Standard Depot,Gwanda,195,13000
+DPT-062,Plumtree,Bulilima,Matabeleland South,Southern,IV,-20.484,27.817,Standard Depot,Gwanda,221,16500
+DPT-063,Esigodini,Umzingwane,Matabeleland South,Southern,IV,-20.288,28.944,Standard Depot,Gwanda,80,12500
+DPT-064,Kezi,Matobo,Matabeleland South,Southern,IV,-20.917,28.45,Satellite Depot,Gwanda,105,2500
+DPT-065,Filabusi,Insiza,Matabeleland South,Southern,IV,-20.533,29.283,Standard Depot,Gwanda,76,12500
+DPT-066,West Nicholson,Gwanda,Matabeleland South,Southern,V,-21.05,29.367,Satellite Depot,Gwanda,62,5000

@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+*.ipr
+*.iws
+models/*.zip
+models/*.model
+reports/*.csv
+reports/*.json
+logs/
+runtime/
+hs_err_pid*
+*.log
