@@ -39,6 +39,7 @@ public final class GmbDecisionSupportFrame extends JFrame {
     private final DemandForecastPanel demandPanel = new DemandForecastPanel();
     private final NextMonthPredictionPanel nextMonthPanel = new NextMonthPredictionPanel();
     private final ExecutiveDashboardPanel executiveDashboard = new ExecutiveDashboardPanel();
+    private final ModelComparisonPanel modelComparisonPanel = new ModelComparisonPanel();
     private final OperationalModelPanel hotspotPanel = new OperationalModelPanel(
             FeatureCatalog.storageHotspot(),
             "Enter the depot, location, capacity, and weather information. "
@@ -71,6 +72,7 @@ public final class GmbDecisionSupportFrame extends JFrame {
         add(createHeader(), BorderLayout.NORTH);
         tabs.addTab("25-Day Next Month", nextMonthPanel);
         tabs.addTab("Executive Overview (All Modules)", executiveDashboard);
+        tabs.addTab("Model Comparison", modelComparisonPanel);
         tabs.addTab("Demand Forecast", demandPanel);
         tabs.addTab("Storage Hotspot", hotspotPanel);
         tabs.addTab("Distribution Efficiency", efficiencyPanel);
