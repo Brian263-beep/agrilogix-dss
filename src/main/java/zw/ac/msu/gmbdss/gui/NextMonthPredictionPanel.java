@@ -38,6 +38,8 @@ final class NextMonthPredictionPanel extends JPanel {
     private final JButton sampleButton = new JButton("Load 25-Day Sample");
     private final JButton clearButton = new JButton("Clear");
     private final JButton predictButton = new JButton("Predict Next Month");
+    private final JButton exportButton = new JButton("Export Executive Summary");
+    private NextMonthPredictionResult lastPredictionResult;
     private NextMonthPredictionRequest sample;
     private PredictionHandler handler;
     private Consumer<NextMonthPredictionResult> resultConsumer = ignored -> { };
@@ -85,13 +87,17 @@ final class NextMonthPredictionPanel extends JPanel {
 
         GuiTheme.secondaryButton(sampleButton);
         GuiTheme.secondaryButton(clearButton);
+        GuiTheme.secondaryButton(exportButton);
         GuiTheme.primaryButton(predictButton);
         sampleButton.addActionListener(event -> loadSample());
         clearButton.addActionListener(event -> clear());
         predictButton.addActionListener(event -> predict());
+        exportButton.addActionListener(event ->
+                ReportExportService.exportExecutiveSummary(this, lastPredictionResult));
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         actions.add(sampleButton);
         actions.add(clearButton);
+        actions.add(exportButton);
         actions.add(predictButton);
         add(actions, BorderLayout.SOUTH);
         setActionsEnabled(false);
@@ -145,6 +151,8 @@ final class NextMonthPredictionPanel extends JPanel {
             }
         }
         resultPane.setText(readyHtml());
+        lastPredictionResult = null;
+        exportButton.setEnabled(false);
     }
 
     private void clear() {
@@ -156,6 +164,8 @@ final class NextMonthPredictionPanel extends JPanel {
             }
         }
         resultPane.setText(readyHtml());
+        lastPredictionResult = null;
+        exportButton.setEnabled(false);
     }
 
     private void predict() {
@@ -180,9 +190,10 @@ final class NextMonthPredictionPanel extends JPanel {
                 setActionsEnabled(true);
                 try {
                     NextMonthPredictionResult result = get();
+                    lastPredictionResult = result;
+                    exportButton.setEnabled(true);
                     resultPane.setText(resultHtml(result));
                     resultConsumer.accept(result);
-                    resultPane.setCaretPosition(0);
                 } catch (Exception exception) {
                     Throwable cause = exception.getCause() == null ? exception : exception.getCause();
                     resultPane.setText(errorHtml(cause.getMessage()));
@@ -239,6 +250,7 @@ final class NextMonthPredictionPanel extends JPanel {
         sampleButton.setEnabled(enabled);
         clearButton.setEnabled(enabled);
         predictButton.setEnabled(enabled);
+        exportButton.setEnabled(enabled && lastPredictionResult != null);
         table.setEnabled(enabled);
     }
 

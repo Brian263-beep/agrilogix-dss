@@ -46,6 +46,8 @@ final class DemandForecastPanel extends JPanel {
     private final JButton historyButton = new JButton("Load Previous Records");
     private final JButton clearButton = new JButton("Clear Form");
     private final JButton predictButton = new JButton("Generate Forecast");
+    private final JButton exportButton = new JButton("Export Forecast Report");
+    private DemandForecastResult lastForecastResult;
     private DemandForecastRequest sampleRequest;
     private ForecastHandler forecastHandler;
     private HistoryHandler historyHandler;
@@ -73,16 +75,20 @@ final class DemandForecastPanel extends JPanel {
         GuiTheme.secondaryButton(sampleButton);
         GuiTheme.secondaryButton(historyButton);
         GuiTheme.secondaryButton(clearButton);
+        GuiTheme.secondaryButton(exportButton);
         GuiTheme.primaryButton(predictButton);
         sampleButton.addActionListener(event -> loadSample());
         historyButton.addActionListener(event -> loadPreviousRecords());
         clearButton.addActionListener(event -> clearForm());
         predictButton.addActionListener(event -> forecast());
+        exportButton.addActionListener(event ->
+                ReportExportService.exportDemandForecast(this, lastForecastResult));
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         actions.add(sampleButton);
         actions.add(historyButton);
         actions.add(clearButton);
+        actions.add(exportButton);
         actions.add(predictButton);
         add(actions, BorderLayout.SOUTH);
         setActionsEnabled(false);
@@ -113,9 +119,9 @@ final class DemandForecastPanel extends JPanel {
         historyButton.setEnabled(enabled);
         clearButton.setEnabled(enabled);
         predictButton.setEnabled(enabled);
+        exportButton.setEnabled(enabled && lastForecastResult != null);
         historyTable.setEnabled(enabled);
     }
-
     private JPanel createIntroduction() {
         JPanel panel = new JPanel(new BorderLayout(0, 5));
         JLabel title = new JLabel("Input Demand Forecasting");

@@ -32,6 +32,8 @@ final class OperationalModelPanel extends JPanel {
     private final JButton sampleButton = new JButton("Load Sample Data");
     private final JButton clearButton = new JButton("Clear Form");
     private final JButton predictButton = new JButton("Generate Recommendation");
+    private final JButton exportButton = new JButton("Export Report");
+    private PredictionOutcome lastPredictionOutcome;
     private Map<String, String> sampleData = Map.of();
     private PredictionHandler predictionHandler;
     private Consumer<ExecutiveInsight> insightConsumer = ignored -> { };
@@ -63,14 +65,27 @@ final class OperationalModelPanel extends JPanel {
 
         GuiTheme.secondaryButton(sampleButton);
         GuiTheme.secondaryButton(clearButton);
+        GuiTheme.secondaryButton(exportButton);
         GuiTheme.primaryButton(predictButton);
         sampleButton.addActionListener(event -> loadSampleData());
         clearButton.addActionListener(event -> clearForm());
         predictButton.addActionListener(event -> predict());
+        exportButton.addActionListener(event -> {
+            if (lastPredictionOutcome != null) {
+                ReportExportService.exportOperationalReport(
+                        this,
+                        plan.modelName(),
+                        lastPredictionOutcome.view(),
+                        lastPredictionOutcome.insight());
+            } else {
+                ReportExportService.exportOperationalReport(this, plan.modelName(), null, null);
+            }
+        });
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         actions.add(sampleButton);
         actions.add(clearButton);
+        actions.add(exportButton);
         actions.add(predictButton);
         add(actions, BorderLayout.SOUTH);
         setActionsEnabled(false);
@@ -95,6 +110,7 @@ final class OperationalModelPanel extends JPanel {
         sampleButton.setEnabled(enabled);
         clearButton.setEnabled(enabled);
         predictButton.setEnabled(enabled);
+        exportButton.setEnabled(enabled && lastPredictionOutcome != null);
     }
 
     private JComponent createIntroduction(String guidance) {
@@ -152,10 +168,14 @@ final class OperationalModelPanel extends JPanel {
 
     private void loadSampleData() {
         fields.forEach((feature, field) -> field.setText(sampleData.getOrDefault(feature, "")));
+        lastPredictionOutcome = null;
+        exportButton.setEnabled(false);
     }
 
     private void clearForm() {
         fields.values().forEach(field -> field.setText(""));
+        lastPredictionOutcome = null;
+        exportButton.setEnabled(false);
     }
 
     private void predict() {
@@ -191,6 +211,8 @@ final class OperationalModelPanel extends JPanel {
                 setActionsEnabled(true);
                 try {
                     PredictionOutcome outcome = get();
+                    lastPredictionOutcome = outcome;
+                    exportButton.setEnabled(true);
                     recommendationCard.showResult(outcome.view());
                     insightConsumer.accept(outcome.insight());
                 } catch (Exception exception) {
