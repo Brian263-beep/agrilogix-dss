@@ -12,6 +12,7 @@ import zw.ac.msu.gmbdss.service.Stage9DemoDataLoader;
 import zw.ac.msu.gmbdss.security.AuditTrailService;
 import zw.ac.msu.gmbdss.security.AuthenticationService;
 import zw.ac.msu.gmbdss.security.UserRole;
+import zw.ac.msu.gmbdss.security.RoleAccessPolicy;
 import zw.ac.msu.gmbdss.security.UserSession;
 
 import javax.swing.BorderFactory;
@@ -28,6 +29,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -51,6 +53,7 @@ public final class GmbDecisionSupportFrame extends JFrame {
     private final JLabel statusLabel = new JLabel("Loading trained models...");
     private final JProgressBar progressBar = new JProgressBar();
     private final JTabbedPane tabs = new JTabbedPane();
+    private final JLabel roleAccessLabel = new JLabel();
     private final UserSession session;
     private final AuthenticationService authentication;
     private final AuditTrailService audit;
@@ -76,9 +79,13 @@ public final class GmbDecisionSupportFrame extends JFrame {
         tabs.addTab("Demand Forecast", demandPanel);
         tabs.addTab("Storage Hotspot", hotspotPanel);
         tabs.addTab("Distribution Efficiency", efficiencyPanel);
-        if (session.role() == UserRole.ADMINISTRATOR) {
+
+        if (RoleAccessPolicy.canViewAuditTrail(session.role())) {
             tabs.addTab("Audit Trail", new AuditTrailPanel(audit));
         }
+
+        applyRoleAccess();
+
         add(tabs, BorderLayout.CENTER);
         add(createStatusBar(), BorderLayout.SOUTH);
 
@@ -140,7 +147,17 @@ public final class GmbDecisionSupportFrame extends JFrame {
         statusLabel.setForeground(GuiTheme.MUTED);
         progressBar.setIndeterminate(true);
         progressBar.setPreferredSize(new Dimension(120, 8));
-        status.add(statusLabel, BorderLayout.WEST);
+
+        JPanel leftStatus = new JPanel(new GridLayout(2, 1, 0, 2));
+        leftStatus.setOpaque(false);
+
+        roleAccessLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        roleAccessLabel.setForeground(GuiTheme.MUTED);
+
+        leftStatus.add(statusLabel);
+        leftStatus.add(roleAccessLabel);
+
+        status.add(leftStatus, BorderLayout.WEST);
         status.add(progressBar, BorderLayout.EAST);
         return status;
     }
@@ -254,6 +271,24 @@ public final class GmbDecisionSupportFrame extends JFrame {
         executiveDashboard.updateInsight(insight);
         tabs.setSelectedComponent(executiveDashboard);
         statusLabel.setText("Executive Overview updated from " + insight.module() + ".");
+    }
+
+    private void applyRoleAccess() {
+        UserRole role = session.role();
+
+        demandPanel.applyRoleAccess(role);
+        nextMonthPanel.applyRoleAccess(role);
+        hotspotPanel.applyRoleAccess(role);
+        efficiencyPanel.applyRoleAccess(role);
+        modelComparisonPanel.applyRoleAccess(role);
+
+        roleAccessLabel.setText(RoleAccessPolicy.permissionSummary(role));
+
+        audit.record(
+                session,
+                "ROLE_ACCESS_APPLIED",
+                "SUCCESS",
+                RoleAccessPolicy.readableRole(role) + " permissions applied");
     }
 
     private OperationalModelPanel.PredictionOutcome hotspotView(HotspotPredictionResult result) {

@@ -3,6 +3,8 @@ package zw.ac.msu.gmbdss.gui;
 import zw.ac.msu.gmbdss.evaluation.ModelDecision;
 import zw.ac.msu.gmbdss.evaluation.ModelEvaluationReport;
 import zw.ac.msu.gmbdss.evaluation.ModelEvaluationService;
+import zw.ac.msu.gmbdss.security.RoleAccessPolicy;
+import zw.ac.msu.gmbdss.security.UserRole;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -58,6 +60,8 @@ final class ModelComparisonPanel extends JPanel {
     private final JTextArea detailsArea = new JTextArea();
 
     private List<ModelDecision> currentDecisions = List.of();
+    private boolean roleCanViewComparison = true;
+    private boolean roleCanExportComparison = true;
 
     ModelComparisonPanel() {
         super(new BorderLayout(16, 16));
@@ -71,6 +75,22 @@ final class ModelComparisonPanel extends JPanel {
         loadButton.addActionListener(event -> loadComparison());
         exportButton.addActionListener(event -> exportComparisonReport());
         exportButton.setEnabled(false);
+    }
+
+    void applyRoleAccess(UserRole role) {
+        roleCanViewComparison = RoleAccessPolicy.canViewModelComparison(role);
+        roleCanExportComparison = RoleAccessPolicy.canExportModelComparison(role);
+
+        loadButton.setToolTipText(roleCanViewComparison
+                ? "Load the model comparison report."
+                : "Your role cannot view model comparison.");
+
+        exportButton.setToolTipText(roleCanExportComparison
+                ? "Export the model comparison report."
+                : "Your role is read-only. Model comparison export is restricted.");
+
+        loadButton.setEnabled(roleCanViewComparison);
+        exportButton.setEnabled(roleCanExportComparison && !currentDecisions.isEmpty());
     }
 
     private JPanel createHeader() {
@@ -151,6 +171,15 @@ final class ModelComparisonPanel extends JPanel {
     }
 
     private void loadComparison() {
+        if (!roleCanViewComparison) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your role does not allow viewing model comparison.",
+                    "Access restricted",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         setButtonsEnabled(false);
         summaryLabel.setText("Loading model comparison from saved reports...");
 
@@ -168,14 +197,14 @@ final class ModelComparisonPanel extends JPanel {
                     updateDetails(currentDecisions);
                     updateSummary(currentDecisions);
 
-                    exportButton.setEnabled(true);
+                    exportButton.setEnabled(roleCanExportComparison && !currentDecisions.isEmpty());
                     summaryLabel.setForeground(GuiTheme.GOOD);
 
                 } catch (Exception exception) {
                     Throwable cause = exception.getCause() == null ? exception : exception.getCause();
                     showLoadError(cause);
                 } finally {
-                    loadButton.setEnabled(true);
+                    loadButton.setEnabled(roleCanViewComparison);
                 }
             }
         }.execute();
@@ -252,6 +281,15 @@ final class ModelComparisonPanel extends JPanel {
     }
 
     private void exportComparisonReport() {
+        if (!roleCanExportComparison) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your role does not allow exporting model comparison reports.",
+                    "Access restricted",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         if (currentDecisions.isEmpty()) {
             JOptionPane.showMessageDialog(
                     this,
@@ -322,8 +360,8 @@ final class ModelComparisonPanel extends JPanel {
     }
 
     private void setButtonsEnabled(boolean enabled) {
-        loadButton.setEnabled(enabled);
-        exportButton.setEnabled(enabled && !currentDecisions.isEmpty());
+        loadButton.setEnabled(enabled && roleCanViewComparison);
+        exportButton.setEnabled(enabled && roleCanExportComparison && !currentDecisions.isEmpty());
     }
 
     private String formatMetric(double value) {

@@ -1,5 +1,7 @@
 package zw.ac.msu.gmbdss.gui;
 
+import zw.ac.msu.gmbdss.security.RoleAccessPolicy;
+import zw.ac.msu.gmbdss.security.UserRole;
 import zw.ac.msu.gmbdss.service.DemandForecastRequest;
 import zw.ac.msu.gmbdss.service.DemandForecastResult;
 import zw.ac.msu.gmbdss.service.DemandHistoryPoint;
@@ -52,6 +54,9 @@ final class DemandForecastPanel extends JPanel {
     private ForecastHandler forecastHandler;
     private HistoryHandler historyHandler;
     private Consumer<ExecutiveInsight> insightConsumer = ignored -> { };
+    private boolean roleCanGenerate = true;
+    private boolean roleCanExport = true;
+    private boolean panelReady = true;
 
     DemandForecastPanel() {
         super(new BorderLayout(16, 16));
@@ -114,14 +119,37 @@ final class DemandForecastPanel extends JPanel {
         setActionsEnabled(true);
     }
 
-    void setActionsEnabled(boolean enabled) {
-        sampleButton.setEnabled(enabled);
-        historyButton.setEnabled(enabled);
-        clearButton.setEnabled(enabled);
-        predictButton.setEnabled(enabled);
-        exportButton.setEnabled(enabled && lastForecastResult != null);
-        historyTable.setEnabled(enabled);
+    void applyRoleAccess(UserRole role) {
+        roleCanGenerate = RoleAccessPolicy.canGeneratePredictions(role);
+        roleCanExport = RoleAccessPolicy.canExportReports(role);
+
+        predictButton.setToolTipText(roleCanGenerate
+                ? "Generate a demand forecast."
+                : "Your role is read-only. Demand forecasting is restricted.");
+
+        exportButton.setToolTipText(roleCanExport
+                ? "Export the latest demand forecast report."
+                : "Your role is read-only. Report export is restricted.");
+
+        refreshActionPermissions();
     }
+
+    private void refreshActionPermissions() {
+        sampleButton.setEnabled(panelReady);
+        historyButton.setEnabled(panelReady);
+        clearButton.setEnabled(panelReady);
+
+        predictButton.setEnabled(panelReady && roleCanGenerate);
+        exportButton.setEnabled(panelReady && roleCanExport && lastForecastResult != null);
+
+        historyTable.setEnabled(panelReady);
+    }
+
+    void setActionsEnabled(boolean enabled) {
+        panelReady = enabled;
+        refreshActionPermissions();
+    }
+
     private JPanel createIntroduction() {
         JPanel panel = new JPanel(new BorderLayout(0, 5));
         JLabel title = new JLabel("Input Demand Forecasting");
@@ -219,6 +247,8 @@ final class DemandForecastPanel extends JPanel {
                 tableModel.setValueAt("", row, column);
             }
         }
+        lastForecastResult = null;
+        exportButton.setEnabled(false);
     }
 
     private void loadPreviousRecords() {
@@ -281,6 +311,15 @@ final class DemandForecastPanel extends JPanel {
             return;
         }
 
+        if (!roleCanGenerate) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your role does not permit generating new demand forecasts. Please contact an administrator.",
+                    "Permission Denied",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         final DemandForecastRequest request;
         try {
             request = readRequest();
@@ -302,6 +341,8 @@ final class DemandForecastPanel extends JPanel {
                 setActionsEnabled(true);
                 try {
                     DemandForecastResult result = get();
+                    lastForecastResult = result;
+                    exportButton.setEnabled(true);
                     recommendationCard.showResult(new RecommendationView(
                             "Forecast for " + result.forecastMonth(),
                             String.format("%,.0f units", result.forecastUnits()),

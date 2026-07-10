@@ -1,6 +1,8 @@
 package zw.ac.msu.gmbdss.gui;
 
 import zw.ac.msu.gmbdss.features.ModelFeaturePlan;
+import zw.ac.msu.gmbdss.security.RoleAccessPolicy;
+import zw.ac.msu.gmbdss.security.UserRole;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -37,6 +39,9 @@ final class OperationalModelPanel extends JPanel {
     private Map<String, String> sampleData = Map.of();
     private PredictionHandler predictionHandler;
     private Consumer<ExecutiveInsight> insightConsumer = ignored -> { };
+    private boolean roleCanGenerate = true;
+    private boolean roleCanExport = true;
+    private boolean panelReady = true;
 
     OperationalModelPanel(ModelFeaturePlan plan, String guidance) {
         super(new BorderLayout(16, 16));
@@ -106,11 +111,32 @@ final class OperationalModelPanel extends JPanel {
         setActionsEnabled(true);
     }
 
+    void applyRoleAccess(UserRole role) {
+        roleCanGenerate = RoleAccessPolicy.canGeneratePredictions(role);
+        roleCanExport = RoleAccessPolicy.canExportReports(role);
+
+        predictButton.setToolTipText(roleCanGenerate
+                ? "Generate this operational model recommendation."
+                : "Your role is read-only. Operational prediction is restricted.");
+
+        exportButton.setToolTipText(roleCanExport
+                ? "Export the latest operational report."
+                : "Your role is read-only. Operational report export is restricted.");
+
+        refreshActionPermissions();
+    }
+
+    private void refreshActionPermissions() {
+        sampleButton.setEnabled(panelReady);
+        clearButton.setEnabled(panelReady);
+
+        predictButton.setEnabled(panelReady && roleCanGenerate);
+        exportButton.setEnabled(panelReady && roleCanExport && lastPredictionOutcome != null);
+    }
+
     void setActionsEnabled(boolean enabled) {
-        sampleButton.setEnabled(enabled);
-        clearButton.setEnabled(enabled);
-        predictButton.setEnabled(enabled);
-        exportButton.setEnabled(enabled && lastPredictionOutcome != null);
+        panelReady = enabled;
+        refreshActionPermissions();
     }
 
     private JComponent createIntroduction(String guidance) {
@@ -185,6 +211,15 @@ final class OperationalModelPanel extends JPanel {
                     "The models are still loading. Please wait.",
                     "Models loading",
                     JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        if (!roleCanGenerate) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your role does not permit generating operational predictions. Please contact an administrator.",
+                    "Permission Denied",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
 

@@ -1,5 +1,7 @@
 package zw.ac.msu.gmbdss.gui;
 
+import zw.ac.msu.gmbdss.security.RoleAccessPolicy;
+import zw.ac.msu.gmbdss.security.UserRole;
 import zw.ac.msu.gmbdss.service.DailyOperationalRecord;
 import zw.ac.msu.gmbdss.service.NextMonthPredictionRequest;
 import zw.ac.msu.gmbdss.service.NextMonthPredictionResult;
@@ -43,6 +45,9 @@ final class NextMonthPredictionPanel extends JPanel {
     private NextMonthPredictionRequest sample;
     private PredictionHandler handler;
     private Consumer<NextMonthPredictionResult> resultConsumer = ignored -> { };
+    private boolean roleCanGenerate = true;
+    private boolean roleCanExport = true;
+    private boolean panelReady = true;
 
     NextMonthPredictionPanel() {
         super(new BorderLayout(16, 16));
@@ -118,6 +123,36 @@ final class NextMonthPredictionPanel extends JPanel {
         setActionsEnabled(true);
     }
 
+    void applyRoleAccess(UserRole role) {
+        roleCanGenerate = RoleAccessPolicy.canGeneratePredictions(role);
+        roleCanExport = RoleAccessPolicy.canExportReports(role);
+
+        predictButton.setToolTipText(roleCanGenerate
+                ? "Predict next month's demand, storage, and efficiency outlook."
+                : "Your role is read-only. Next-month prediction is restricted.");
+
+        exportButton.setToolTipText(roleCanExport
+                ? "Export the latest executive summary report."
+                : "Your role is read-only. Executive report export is restricted.");
+
+        refreshActionPermissions();
+    }
+
+    private void refreshActionPermissions() {
+        sampleButton.setEnabled(panelReady);
+        clearButton.setEnabled(panelReady);
+
+        predictButton.setEnabled(panelReady && roleCanGenerate);
+        exportButton.setEnabled(panelReady && roleCanExport && lastPredictionResult != null);
+
+        table.setEnabled(panelReady);
+    }
+
+    private void setActionsEnabled(boolean enabled) {
+        panelReady = enabled;
+        refreshActionPermissions();
+    }
+
     private JPanel introduction() {
         JPanel panel = new JPanel(new BorderLayout(0, 5));
         JLabel title = new JLabel("25-Day Next-Month Decision Support");
@@ -169,6 +204,11 @@ final class NextMonthPredictionPanel extends JPanel {
     }
 
     private void predict() {
+        if (!roleCanGenerate) {
+            resultPane.setText(errorHtml("Your role does not permit generating next-month predictions. Please contact an administrator."));
+            return;
+        }
+
         final NextMonthPredictionRequest request;
         try {
             request = readRequest();
@@ -244,14 +284,6 @@ final class NextMonthPredictionPanel extends JPanel {
             throw new IllegalArgumentException(
                     "Daily row " + (row + 1) + ", " + COLUMNS[column] + " must be a number.", exception);
         }
-    }
-
-    private void setActionsEnabled(boolean enabled) {
-        sampleButton.setEnabled(enabled);
-        clearButton.setEnabled(enabled);
-        predictButton.setEnabled(enabled);
-        exportButton.setEnabled(enabled && lastPredictionResult != null);
-        table.setEnabled(enabled);
     }
 
     private static String readyHtml() {
